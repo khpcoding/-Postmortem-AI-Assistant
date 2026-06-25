@@ -1,0 +1,81 @@
+# Postmortem: {{ incident.title }}
+
+| | |
+|---|---|
+| **Date** | {{ incident.date }} |
+| **Severity** | {{ incident.severity }} |
+| **Time window** | {{ incident.start_time or "—" }} – {{ incident.end_time or "—" }}{% if incident.duration %} ({{ incident.duration }}){% endif %} |
+| **Affected services** | {{ incident.affected_services | join(", ") if incident.affected_services else "—" }} |
+| **Owner team** | {{ incident.owner_team or "—" }} |
+| **Detected by** | {{ incident.detected_by or "—" }} |
+| **Detection method** | {{ incident.detection_method or "—" }} |
+| **Customer reported** | {{ incident.customer_reported or "—" }} |
+
+## 1. Incident Summary
+
+{{ s.summary }}
+
+## 2. Technical Context
+
+{{ s.technical_context }}
+
+## 3. Detection
+
+{{ s.detection }}
+
+## 4. Impact
+
+**User impact.** {{ s.impact.user }}
+
+**Technical impact.** {{ s.impact.technical }}
+
+**Business impact.** {{ s.impact.business }}
+
+## 5. Timeline
+
+| Time | Event |
+|------|-------|
+{% for entry in s.timeline -%}
+| {{ entry.time }} | {{ entry.event }} |
+{% endfor %}
+
+## 6. Technical Root Cause
+
+{{ s.root_cause }}
+
+## 7. Resolution
+
+{{ s.resolution }}
+
+## 8. Action Items
+
+### Short term
+
+| Action | Owner | Priority |
+|--------|-------|----------|
+{% for item in s.action_items.short_term -%}
+| {{ item.action }} | {{ item.owner }} | {{ item.priority }} |
+{% endfor %}
+
+### Long term
+
+| Action | Owner | Priority |
+|--------|-------|----------|
+{% for item in s.action_items.long_term -%}
+| {{ item.action }} | {{ item.owner }} | {{ item.priority }} |
+{% endfor %}
+
+## 9. Lessons Learned
+
+{% for lesson in s.lessons_learned -%}
+- {{ lesson }}
+{% endfor %}
+
+## 10. Classification
+
+| | |
+|---|---|
+| **Category** | {{ s.classification.category }} |
+| **Trigger** | {{ s.classification.trigger }} |
+| **Recurrence risk** | {{ s.classification.recurrence_risk }} |
+| **Detection quality** | {{ s.classification.detection_quality }} |
