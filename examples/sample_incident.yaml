@@ -1,0 +1,17 @@
+title: Payment service outage
+date: 2024-06-20
+start_time: "14:30"
+end_time: "15:17"
+severity: P1
+affected_services: [payment-api, checkout]
+owner_team: platform
+detected_by: Grafana Alert
+detection_method: Automated monitoring
+customer_reported: No
+
+notes: |
+  - CPU on payment-api climbed to 95%
+  - Elasticsearch logs showed "connection pool exhausted"
+  - Customers were unable to complete payments
+  - A rolling restart brought the service back temporarily
+  - Permanent fix: tune the database connection pooling
